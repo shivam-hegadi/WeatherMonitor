@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WeatherMonitor guide</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><img src="../favicon.svg" width="26" height="26" alt="">WeatherMonitor</header>
+
+<h1>Guide</h1>
+<p>WeatherMonitor shows the weather where you live. It needs USB power and your home WiFi. It works in the United States and its territories.</p>
+<p class="warn">WeatherMonitor makes no sound. It does not replace a weather radio or your phone's emergency alerts.</p>
+<nav><ul>
+  <li><a href="#setup">Set up</a></li><li><a href="#screens">Screens</a></li><li><a href="#phone">Your phone</a></li>
+  <li><a href="#alerts">Alerts</a></li><li><a href="#updates">Updates</a></li><li><a href="#help">If something is wrong</a></li><li><a href="#privacy">Privacy</a></li>
+</ul></nav>
+
+<h2 id="setup">Set up</h2>
+<p>Plug it into a USB power supply. Then follow the three steps on its screen.</p>
+<ol>
+  <li><b>On your phone, join WeatherMonitor.</b> Scan the square on the screen, or join the WiFi network <b>WeatherMonitor</b> with the password <b>weathermonitor</b>.</li>
+  <li><b>Scan the second square.</b> It opens the setup page. If nothing opens, go to 192.168.4.1.</li>
+  <li><b>On that page,</b> tap your home network, type your <b>home WiFi password</b> and your ZIP code, then tap Connect.</li>
+</ol>
+<p>The word "weathermonitor" is only for the first step. It is not your home WiFi password. Only 2.4 GHz networks work.</p>
+
+<h2 id="screens">Screens</h2>
+<p>Swipe, or tap the arrows at the bottom, to change screens. Tap the gear for Settings. With more than one place saved, tap the place name to switch.</p>
+<ul>
+  <li><b>Now:</b> the temperature, the sky, whether to take a jacket and until when, one line of advice and the next hours. Advice says how long until rain or snow. Times are from an hour-by-hour forecast, so they are approximate.</li>
+  <li><b>Hourly:</b> two days ahead. Drag along the line to read any hour.</li>
+  <li><b>Seven days, Rain and snow, Wind.</b></li>
+  <li><b>Sun and Moon:</b> sunrise, sunset, golden hour and the Moon.</li>
+  <li><b>Air and UV:</b> the sun's strength, and air quality when a nearby reading is available. Air quality readings are preliminary.</li>
+  <li><b>What to wear:</b> for right now. Tap it to see your next trip out, or tomorrow.</li>
+  <li><b>Best times, Week planner:</b> good hours and days for things like walking or laundry, worked out from the forecast.</li>
+  <li><b>Almanac, My places, Clock.</b></li>
+</ul>
+<p>A reading that is getting old shows its age. Something that is not known is left out.</p>
+<p>During quiet hours the screen dims or goes dark. Tap it to wake it for a moment.</p>
+<p>In Settings you can choose which screens show, the dark or light theme, colors, brightness, quiet hours and units.</p>
+
+<h2 id="phone">Your phone</h2>
+<p>Phone control is off until you turn it on. With it, you can change things, send a message to the screen and add places, at home or away.</p>
+<ol>
+  <li>On WeatherMonitor: gear, System, turn <b>Phone control</b> on, then tap <b>Pair a phone</b>.</li>
+  <li>Scan the square with your phone's camera. Or go to <a href="https://weathermonitor.hegadi-shivam.workers.dev/my">weathermonitor.hegadi-shivam.workers.dev/my</a> and type the code on the screen.</li>
+  <li>To keep it as an icon, use your browser's "Add to Home Screen".</li>
+</ol>
+<p>With nobody using the page, WeatherMonitor checks in every 1 to 10 minutes, so the first change can take that long. After that it takes a few seconds.</p>
+<p>One phone can control several WeatherMonitors. The page lists the phones that are paired, and can remove any of them.</p>
+
+<h2 id="alerts">Alerts</h2>
+<p>An official warning from the National Weather Service for any of your places fills the screen and shows how long it lasts, also during quiet hours. Tap to close it. Watches and advisories show as a line on Now. Other notices, such as a freeze tonight, are smaller and can each be turned off. Alerts make no sound, and can be late if your internet is.</p>
+
+<h2 id="updates">Updates</h2>
+<p>When there is a new version, WeatherMonitor asks first. You can also look in Settings, System, Software update. Keep it plugged in while it installs. If an update does not start properly, the version you had comes back.</p>
+
+<h2 id="help">If something is wrong</h2>
+<ul>
+  <li><b>Touches land in the wrong spot:</b> unplug it, hold a finger on the screen and plug it in. Then touch each cross.</li>
+  <li><b>Wrong or no WiFi:</b> gear, System, WiFi.</li>
+  <li><b>Numbers are old:</b> check that your internet works. The age shows how long it has been.</li>
+  <li><b>ZIP code not found:</b> try one next door.</li>
+  <li><b>Start again:</b> gear, System, Factory reset. Tap twice.</li>
+</ul>
+
+<h2>Giving it as a gift</h2>
+<p>Set it up on your WiFi. In Settings, Give as a gift, choose a message, a theme and their ZIP code, then tap <b>Wrap it up</b>. It forgets your WiFi. When they plug it in, they see your message and only add their own WiFi.</p>
+
+<h2>LAN mode</h2>
+<p>Gear, System, LAN mode. WeatherMonitor then never contacts our server. Forecasts and warnings still work. Phone control, air quality and updates over WiFi do not. Set your place on the setup page by ZIP code, or by latitude and longitude.</p>
+
+<h2 id="privacy">Privacy</h2>
+<p>There are no ads or trackers. The weather comes straight to your WeatherMonitor from the National Weather Service, the EPA and NOAA's climate centers. With phone control on, our server keeps your settings and places so your phone can change them. Places are rounded to about a kilometer. Turning phone control off erases them.</p>
+
+<footer>Forecast from the National Weather Service. Air quality from AirNow and local agencies. &copy; 2026 Shivam Hegadi</footer>
+</body>
+</html>

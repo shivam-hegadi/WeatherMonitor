@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://unpkg.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://weathermonitor.hegadi-shivam.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Update your WeatherMonitor</title>
+<meta name="description" content="Update the software on your WeatherMonitor.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #fff; color: #161616; font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.page { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; align-items: center; gap: 10px; padding: 22px 0; border-bottom: 1px solid #e4e4e4; font-weight: 700; font-size: 17px; }
+header a { margin-left: auto; font-weight: 400; font-size: 15px; color: #161616; text-underline-offset: 3px; }
+.intro { padding: 44px 0 12px; }
+h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 8px; }
+.intro p { color: #555; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; padding: 24px 0 36px; }
+ol { list-style: none; counter-reset: step; }
+ol > li { counter-increment: step; position: relative; padding: 0 0 30px 34px; }
+ol > li::before { content: counter(step) "."; position: absolute; left: 0; top: 0; font-weight: 700; }
+h2 { font-size: 16px; margin-bottom: 4px; }
+li p { color: #444; }
+esp-web-install-button { display: block; margin-top: 14px; }
+[hidden] { display: none !important; }
+.code { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.code input { font: inherit; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; width: 220px; padding: 9px 12px; border: 1px solid #bbb; border-radius: 5px; }
+.button:disabled, .code input:disabled { opacity: .45; cursor: default; }
+#status { margin-top: 8px; min-height: 1.6em; }
+#status.bad { color: #8f251c; }
+.button { border: 0; border-radius: 5px; background: #161616; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px 26px; cursor: pointer; }
+.button:hover { background: #333; }
+.warn { display: block; border-left: 3px solid #c4372b; padding: 2px 0 2px 12px; color: #8f251c; }
+.button.quiet { background: #fff; color: #161616; border: 1px solid #bbb; }
+.button.quiet:hover { background: #f2f2f2; }
+dialog { margin: auto; width: calc(100% - 32px); max-width: 430px; border: 0; border-radius: 10px; padding: 24px; color: #161616; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog h2 { font-size: 20px; }
+dialog p { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.actions esp-web-install-button { margin-top: 0; }
+.device { background: #121212; border-radius: 14px; padding: 12px; }
+.device img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.caption { color: #6b6b6b; font-size: 13px; margin-top: 10px; }
+.help { border-top: 1px solid #e4e4e4; padding: 32px 0 20px; }
+.help > h2 { font-size: 20px; margin-bottom: 14px; }
+dl { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+dt, dd { padding: 12px 0; border-top: 1px solid #eee; }
+dt { font-weight: 700; padding-right: 20px; }
+dd { color: #444; }
+footer { border-top: 1px solid #e4e4e4; padding: 20px 0 40px; color: #6b6b6b; font-size: 13px; }
+:focus-visible { outline: 2px solid #1a66d6; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .intro { padding-top: 28px; }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .side { max-width: 260px; }
+  dl { grid-template-columns: minmax(0, 1fr); }
+  dd { border-top: 0; padding-top: 0; }
+}
+</style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <img src="favicon.svg" width="26" height="26" alt="">
+    WeatherMonitor
+    <a href="guide/">Quick start guide</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Update your WeatherMonitor</h1>
+      <p>You need an update code, a computer with Chrome or Edge, and a USB cable.</p>
+    </div>
+
+    <div class="columns">
+      <ol>
+        <li>
+          <h2>Plug it in</h2>
+          <p>Use a USB cable that carries data. Some cables only charge.</p>
+        </li>
+        <li>
+          <h2>Enter your update code</h2>
+          <p>A code works once. Entering it does not use it up: that happens when you press <b>Continue</b> before installing.</p>
+          <form id="unlock" class="code">
+            <input id="code" aria-label="Update code" autocomplete="off" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required>
+            <button class="button" type="submit">Unlock</button>
+          </form>
+          <p id="status" role="status"></p>
+        </li>
+        <li>
+          <h2>Install</h2>
+          <p><b>You can press Continue only once per code</b>, and you then have 5 minutes, so plug in first. Choose the USB serial port when your browser asks. To keep your WiFi and places, leave <b>Erase device</b> unticked.</p>
+          <p id="locked">The install button appears once your code is accepted.</p>
+          <button class="button" id="install" type="button" hidden disabled>Install WeatherMonitor</button>
+        </li>
+        <li>
+          <h2>Connect to WiFi</h2>
+          <p>On your phone, join the network <b>WeatherMonitor</b> with the password <b>weathermonitor</b>. Then pick your home network from the list, type your home WiFi password and enter your ZIP code. If nothing opens, go to 192.168.4.1.</p>
+        </li>
+      </ol>
+
+      <div class="side">
+        <div class="device">
+          <img src="screen.png" width="480" height="640" alt="The WeatherMonitor Now screen">
+        </div>
+        <p class="caption">Shown with sample weather.</p>
+      </div>
+    </div>
+
+    <div class="help">
+      <h2>If something goes wrong</h2>
+      <dl>
+        <dt>No port appears</dt>
+        <dd>Try a different cable. On Windows you may need the CH340 USB serial driver. Close any other program that is using the port.</dd>
+        <dt>Colors look like a negative</dt>
+        <dd>On the screen, open Settings, then Display, and change Inverted colors.</dd>
+        <dt>Your network is missing</dt>
+        <dd>Only 2.4 GHz networks work. Press Scan again, or choose Other network and type the name.</dd>
+        <dt>Changing WiFi later</dt>
+        <dd>Open Settings, then System, and tap WiFi.</dd>
+      </dl>
+    </div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Check your version first</h2>
+    <p>The current version is <b class="latest"></b>.</p>
+    <p class="warn">If your WeatherMonitor already shows <b class="latest"></b>, don't update.</p>
+    <p>To see yours, tap the gear on your WeatherMonitor, then <b>System</b>. It is beside <b>Software update</b>. It also shows at the bottom of the startup screen.</p>
+    <p><b>Go back</b> keeps your code unused. <b>Continue</b> uses it.</p>
+    <div class="actions">
+      <button class="button quiet" id="back" type="button">Go back</button>
+      <esp-web-install-button id="installer">
+        <button class="button" slot="activate">Continue</button>
+        <span class="warn" slot="unsupported">This browser can't install. Open this page in Chrome or Edge on a computer.</span>
+        <span class="warn" slot="not-allowed">Installing only works over a secure (https) connection.</span>
+      </esp-web-install-button>
+    </div>
+  </dialog>
+
+  <footer>
+    <span id="version"></span>
+    Forecast from the National Weather Service.
+    &copy; 2026 Shivam Hegadi
+  </footer>
+</div>
+
+<script>
+  const SERVER = 'https://weathermonitor.hegadi-shivam.workers.dev';   // the update-code server's address
+  const $ = id => document.getElementById(id);
+  const installer = $('installer');
+  let session = null;
+
+  function say(text, bad) {
+    $('status').textContent = text;
+    $('status').className = bad ? 'bad' : '';
+  }
+
+  function forget() { sessionStorage.removeItem('update'); }
+
+  // The version is needed for the warning, so Install waits for it.
+  function load() {
+    const manifest = SERVER + '/s/' + session.token + '/manifest-standard.json';
+    installer.setAttribute('manifest', manifest);
+    fetch(manifest)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(m => {
+        $('version').textContent = 'Version ' + m.version + '.';
+        document.querySelectorAll('.latest').forEach(e => { e.textContent = m.version; });
+        $('install').disabled = false;
+      })
+      .catch(status => {
+        if (status === 403) { forget(); return location.reload(); }   // an old session
+        say("Couldn't load the update. Check your internet and reload the page.", true);
+      });
+  }
+
+  function open(next) {
+    session = next;
+    $('install').hidden = false;
+    $('locked').hidden = true;
+    $('code').disabled = true;
+    $('unlock').querySelector('button').disabled = true;
+    say('Code accepted. It is not used until you press Continue.');
+    load();
+  }
+
+  $('install').addEventListener('click', () => $('confirm').showModal());
+  $('back').addEventListener('click', () => $('confirm').close());
+
+  // Continue spends the code. The same click also starts the installer, which
+  // asks for the port; the server refuses the software until the code is spent.
+  installer.querySelector('[slot=activate]').addEventListener('click', () => {
+    $('confirm').close();                 // the installer's own window goes on top
+    $('install').hidden = true;
+    forget();
+    say('Finish in the window that opened. If you close it first, this code is used up.');
+    fetch(SERVER + '/use', { method: 'POST', body: JSON.stringify({ token: session.token }) })
+      .then(r => {
+        if (!r.ok) say('That code has already been used, or was entered again somewhere else.', true);
+      })
+      .catch(() => say("Couldn't reach the update server, so your code wasn't used. Reload the page and try again.", true));
+  });
+
+  $('unlock').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = event.target.querySelector('button');
+    button.disabled = true;
+    say('Checking...');
+    try {
+      const reply = await fetch(SERVER + '/redeem', { method: 'POST', body: JSON.stringify({ code: $('code').value }) });
+      if (reply.ok) {
+        const data = await reply.json();
+        const next = { token: data.token };
+        sessionStorage.setItem('update', JSON.stringify(next));   // survives a reload
+        return open(next);
+      }
+      say(reply.status === 410 ? 'That code has already been used.'
+        : reply.status === 404 ? "That code isn't recognised. Check it and try again."
+        : 'Something went wrong. Try again in a minute.', true);
+    } catch {
+      say("Couldn't reach the update server. Check your internet and try again.", true);
+    }
+    button.disabled = false;
+  });
+
+  // Never let a code be spent where it cannot be used.
+  const blocked = !SERVER ? "Online updates aren't switched on yet. Please check back soon."
+                : !('serial' in navigator) ? "This browser can't install. Open this page in Chrome or Edge on a computer."
+                : '';
+  if (blocked) {
+    $('code').disabled = true;
+    $('unlock').querySelector('button').disabled = true;
+    say(blocked, true);
+  } else {
+    const saved = JSON.parse(sessionStorage.getItem('update') || 'null');
+    if (saved) open(saved);
+  }
+</script>
+</body>
+</html>
